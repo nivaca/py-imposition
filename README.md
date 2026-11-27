@@ -906,13 +906,13 @@ It shows its plan and asks before running it:
 4. it tags the version, a signed tag, checks it (`git tag -v`), and pushes
    `main` and the tag to both forges;
 5. it makes the GitHub and Codeberg releases with all the files (the wheel,
-   the source package, the AppImage, the RPM, their signatures,
+   the source package, the ZIP of the source, the AppImage, the RPM, their signatures,
    `SHA256SUMS` and the public key);
 6. it sends the signed source RPM to Copr, which builds it for each Fedora;
 7. it uploads the deposit (collected in `build/zenodo/`) to Zenodo, and at
    the end deletes `build/release/` and `build/zenodo/`: only the RPM (in
-   `build/rpm/`, with a copy in `dist/`) and the source package (`.tar.gz`,
-   in `dist/`) are kept here, the newest of each.
+   `build/rpm/`, with a copy in `dist/`) the source package (`.tar.gz`)
+   and the ZIP (both in `dist/`) are kept here, the newest of each.
 
 `packaging/COPR.org` has the one-time setup (tools, the Copr token, the
 project) and the details. The pieces can also be run on their own:

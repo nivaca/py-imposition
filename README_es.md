@@ -955,13 +955,13 @@ Muestra su plan y pregunta antes de ejecutarlo:
 4. pone la etiqueta de la versión, firmada, la comprueba (`git tag -v`) y
    sube `main` y la etiqueta a ambas forjas;
 5. crea las versiones en GitHub y Codeberg con todos los archivos (la wheel,
-   el paquete fuente, la AppImage, el RPM, sus firmas, `SHA256SUMS` y la
+   el paquete fuente, el ZIP del código, la AppImage, el RPM, sus firmas, `SHA256SUMS` y la
    clave pública);
 6. envía el RPM fuente firmado a Copr, que lo construye para cada Fedora;
 7. sube a Zenodo el depósito (reunido en `build/zenodo/`) y, al final, borra
    `build/release/` y `build/zenodo/`: aquí solo se guardan el RPM (en
-   `build/rpm/`, con una copia en `dist/`) y el paquete del código (`.tar.gz`,
-   en `dist/`), el más nuevo de cada uno.
+   `build/rpm/`, con una copia en `dist/`) el paquete del código (`.tar.gz`)
+   y el ZIP (ambos en `dist/`), el más nuevo de cada uno.
 
 `packaging/COPR.org` explica la configuración inicial (las herramientas, el
 token de Copr, el proyecto) y los detalles. Las piezas pueden ejecutarse

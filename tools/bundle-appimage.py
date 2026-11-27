@@ -43,7 +43,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DIST = ROOT / "build" / "release"  # (not dist/, which keeps only the RPM)
+DIST = ROOT / "build" / "release"  # (no a dist/, que guarda solo el RPM y el paquete del código)
 APP_ID = "py-imposition"
 ARCH = "x86_64"
 VERSION = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]

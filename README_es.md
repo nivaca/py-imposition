@@ -959,8 +959,9 @@ Muestra su plan y pregunta antes de ejecutarlo:
    clave pública);
 6. envía el RPM fuente firmado a Copr, que lo construye para cada Fedora;
 7. sube a Zenodo el depósito (reunido en `build/zenodo/`) y, al final, borra
-   `build/release/` y `build/zenodo/`: aquí solo se guarda el RPM, en
-   `build/rpm/` y su copia en `dist/`.
+   `build/release/` y `build/zenodo/`: aquí solo se guardan el RPM (en
+   `build/rpm/`, con una copia en `dist/`) y el paquete del código (`.tar.gz`,
+   en `dist/`), el más nuevo de cada uno.
 
 `packaging/COPR.org` explica la configuración inicial (las herramientas, el
 token de Copr, el proyecto) y los detalles. Las piezas pueden ejecutarse

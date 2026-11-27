@@ -910,8 +910,9 @@ It shows its plan and asks before running it:
    `SHA256SUMS` and the public key);
 6. it sends the signed source RPM to Copr, which builds it for each Fedora;
 7. it uploads the deposit (collected in `build/zenodo/`) to Zenodo, and at
-   the end deletes `build/release/` and `build/zenodo/`: only the RPM is
-   kept here, in `build/rpm/` and its copy in `dist/`.
+   the end deletes `build/release/` and `build/zenodo/`: only the RPM (in
+   `build/rpm/`, with a copy in `dist/`) and the source package (`.tar.gz`,
+   in `dist/`) are kept here, the newest of each.
 
 `packaging/COPR.org` has the one-time setup (tools, the Copr token, the
 project) and the details. The pieces can also be run on their own:

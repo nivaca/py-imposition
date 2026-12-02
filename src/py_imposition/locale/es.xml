@@ -629,7 +629,7 @@
   </text>
   <text>
     <en>Command line copied</en>
-    <tr>Línea de órdenes copiada</tr>
+    <tr>Línea de comandos copiada</tr>
   </text>
   <text>
     <en>About py-imposition</en>
@@ -753,11 +753,11 @@
   </text>
   <text>
     <en>Copy command line</en>
-    <tr>Copiar línea de órdenes</tr>
+    <tr>Copiar línea de comandos</tr>
   </text>
   <text>
     <en>Command-line help for this command</en>
-    <tr>Ayuda de línea de órdenes para esta orden</tr>
+    <tr>Ayuda de línea de comandos para esta orden</tr>
   </text>
   <text>
     <en>About</en>
@@ -2109,7 +2109,7 @@
   </text>
   <text>
     <en>Each step is a command line without the input and output files.</en>
-    <tr>Cada paso es una línea de órdenes sin los archivos de entrada y salida.</tr>
+    <tr>Cada paso es una línea de comandos sin los archivos de entrada y salida.</tr>
   </text>
   <text>
     <en>Fields file (TOML). Column values are written as {Column Name}:</en>

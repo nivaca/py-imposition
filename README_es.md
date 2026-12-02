@@ -3,7 +3,7 @@
 *(English: [README.md](README.md))*
 
 Un conjunto de herramientas de imposición de PDF, con una ventana y una
-línea de órdenes: folletos, n-up, paso y repetición, reordenación de páginas,
+línea de comandos: folletos, n-up, paso y repetición, reordenación de páginas,
 recorte y desplazamiento, corrimiento, sangrados, números de página y sellos,
 cinta de enmascarar, imposición manual, combinación de datos variables,
 dividir/unir (parciales), secuencias de automatización y carpetas vigiladas.
@@ -14,7 +14,7 @@ dividir/unir (parciales), secuencias de automatización y carpetas vigiladas.
   medianiles, papel, márgenes, recorte de páginas, marcas de impresión) y
   perfiles guardados; su **modo avanzado** tiene todas las órdenes, las
   encadena, y arma y ejecuta secuencias. Véase [Interfaz gráfica](#interfaz-gráfica).
-- **La línea de órdenes** (`py-imposition`) tiene las mismas órdenes, para
+- **La línea de comandos** (`py-imposition`) tiene las mismas órdenes, para
   scripts, lotes y carpetas vigiladas. Véase [Órdenes](#órdenes).
 
 Ambas leen un PDF y escriben uno nuevo; nada cambia el original. Las órdenes
@@ -48,9 +48,9 @@ Secuencia:
 
 ![Texto y números, y una secuencia](docs/img/gui_text_es.png)
 
-La línea de órdenes:
+La línea de comandos:
 
-![La línea de órdenes](docs/img/cli_es.png)
+![La línea de comandos](docs/img/cli_es.png)
 
 Estas imágenes se hacen con `uv run python tools/screenshots.py` (véase
 [Desarrollo](#desarrollo)).
@@ -71,12 +71,12 @@ funciona en Linux con glibc 2.34 o posterior (Ubuntu 22.04, Debian 12, Fedora
 ```bash
 chmod +x py-imposition-*-x86_64.AppImage
 ./py-imposition-*-x86_64.AppImage                    # la ventana
-./py-imposition-*-x86_64.AppImage booklet in.pdf     # la línea de órdenes
+./py-imposition-*-x86_64.AppImage booklet in.pdf     # la línea de comandos
 ./py-imposition-*-x86_64.AppImage cli --help         # la lista de órdenes
 ```
 
 Un primer argumento que sea una orden (`booklet`, `nup`…), una opción o `cli`
-ejecuta la línea de órdenes; cualquier otra cosa, o nada, abre la ventana.
+ejecuta la línea de comandos; cualquier otra cosa, o nada, abre la ventana.
 Herramientas como AppImageLauncher o Gear Lever la añaden al menú de
 aplicaciones.
 
@@ -220,7 +220,7 @@ y mire la vista previa; *Guardar…* escribe el PDF impuesto:
 py-imposition-gui docs/example/numbers-100.pdf     # o la AppImage, con el archivo como argumento
 ```
 
-**En la línea de órdenes:**
+**En la línea de comandos:**
 
 ```bash
 py-imposition info docs/example/numbers-100.pdf
@@ -334,15 +334,15 @@ En ambos modos:
 - *Archivo ▸ Abrir reciente* muestra los últimos diez documentos abiertos
   (*Vaciar la lista* la vacía).
 
-**El modo avanzado** ofrece todas las órdenes de la línea de órdenes:
+**El modo avanzado** ofrece todas las órdenes de la línea de comandos:
 
 - **Las órdenes** aparecen a la izquierda, agrupadas como las secciones de
   más abajo.
 - **Las opciones** de la orden elegida aparecen en un formulario generado a
-  partir de las mismas definiciones que la línea de órdenes, de modo que los
+  partir de las mismas definiciones que la línea de comandos, de modo que los
   nombres, los valores por defecto y la ayuda (en las descripciones
-  emergentes) coinciden. La línea de órdenes equivalente se muestra encima
-  del formulario; cópiela con *Ejecutar ▸ Copiar línea de órdenes*. Las
+  emergentes) coinciden. La línea de comandos equivalente se muestra encima
+  del formulario; cópiela con *Ejecutar ▸ Copiar línea de comandos*. Las
   opciones que se excluyen entre sí se borran mutuamente. *Referencia*
   despliega los formatos de los archivos de disposición, de campos y de
   secuencia para `manual`, `merge-data` y `run`.
@@ -379,7 +379,7 @@ En ambos modos:
   imposición* abre un informe, y *Carpeta vigilada* inicia y detiene un
   proceso `watch`. Todas las órdenes se ejecutan en un proceso en segundo
   plano, así que la ventana sigue respondiendo. *Detener* (Esc) cancela una
-  ejecución, y la pestaña *Mensajes* muestra cada línea de órdenes y su
+  ejecución, y la pestaña *Mensajes* muestra cada línea de comandos y su
   salida.
 - Suelte un PDF sobre la ventana para abrirlo. Cada sesión empieza con los
   ajustes por defecto: las opciones de todas las órdenes (también las del
@@ -405,7 +405,7 @@ resultados (los PDF) son los mismos en ambos.
 La elección se guarda en un pequeño archivo de configuración, `config.toml`,
 en `~/.config/py-imposition/` (Linux), `~/Library/Application
 Support/py-imposition/` (macOS) o `%APPDATA%\py-imposition\` (Windows);
-`$PY_IMPOSITION_CONFIG` indica otra carpeta. Tanto la línea de órdenes como
+`$PY_IMPOSITION_CONFIG` indica otra carpeta. Tanto la línea de comandos como
 la ventana lo leen. La ventana guarda ahí también si muestra el documento
 original (`show_document = true` o `false`) y dónde está pdf2iso
 (`pdfconform`, vacío para buscarlo; véase [PDF/A y PDF/X](#pdfa-y-pdfx)).
@@ -564,7 +564,7 @@ rotate = 0                # en el sentido de las agujas del reloj
 ```
 
 Admite también `background = "plate.pdf"` y `sheets = N` (pliegos por
-ciclo), además de `--smart-marks` en la línea de órdenes. Véase
+ciclo), además de `--smart-marks` en la línea de comandos. Véase
 `py-imposition manual --help`.
 
 ### Ordenar páginas
@@ -894,9 +894,9 @@ código está en `src/py_imposition/`:
 | `sequence.py` | run, replay, watch |
 | `pdfutil.py` | cajas de página, colocación de páginas como Form XObjects, marcas de corte |
 | `units.py`, `pagesel.py` | longitudes, tamaños de papel, intervalos de páginas |
-| `common.py`, `runner.py` | estructura de las órdenes y línea de órdenes |
+| `common.py`, `runner.py` | estructura de las órdenes y línea de comandos |
 | `conform.py` | PDF/A y PDF/X, por medio de pdf2iso |
-| `gui/` | la interfaz en PySide6: `basic.py` (modo básico: el formulario de imposición y sus perfiles), `forms.py` (formularios de opciones construidos a partir del analizador de la línea de órdenes), `preview.py` (visor de PDF), `window.py` (ventana principal, menús, documentos recientes, panel Secuencia, ejecución de procesos), `conform_dialog.py` (dónde está pdf2iso) |
+| `gui/` | la interfaz en PySide6: `basic.py` (modo básico: el formulario de imposición y sus perfiles), `forms.py` (formularios de opciones construidos a partir del analizador de la línea de comandos), `preview.py` (visor de PDF), `window.py` (ventana principal, menús, documentos recientes, panel Secuencia, ejecución de procesos), `conform_dialog.py` (dónde está pdf2iso) |
 | `install.py` | `py-imposition-install`: la entrada de menú en Linux, Windows y macOS |
 | `interface.py`, `locale/` | el idioma de la interfaz: `tr()` traduce sus textos; `locale/es.xml` contiene el español |
 | `config.py` | el archivo de configuración (`config.toml`): el idioma de la interfaz, si la ventana muestra el documento original y dónde está pdf2iso |
@@ -918,7 +918,7 @@ uv run python tools/icons.py [--dry-run]
     dependen de su monitor. Cada captura usa sus propios ajustes en una
     carpeta temporal, así que sus ajustes y su secuencia no se tocan. Todas
     las capturas usan [`docs/example/numbers-100.pdf`](docs/example/README.md).
-  - **La línea de órdenes** (`cli_<lang>.png`) es una sesión real: se
+  - **La línea de comandos** (`cli_<lang>.png`) es una sesión real: se
     ejecutan las órdenes y su salida se dibuja como en una terminal.
   - Solo necesita el extra `gui`.
 - `tools/icons.py` rehace todos los iconos a partir de

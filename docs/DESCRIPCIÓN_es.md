@@ -4,11 +4,11 @@
 
 py-imposition impone páginas PDF para imprimirlas: coloca las páginas de un documento en pliegos más grandes, en el orden y la posición que necesitan el impresor, la plegadora y el encuadernador, de modo que, una vez impresos, plegados, cortados y encuadernados los pliegos, las páginas queden en orden. Hace folletos (grapados a caballete, encolados, de corte y apilado), disposiciones n-up y de paso y repetición, y además reordena, recorta, desplaza, gira y cambia de tamaño las páginas, añade sangrados, corrimiento, marcas de corte, números de página, sellos y cinta de enmascarar, combina datos variables y ejecuta secuencias de órdenes y carpetas vigiladas. Lo hizo Nicolas Vaughan en 2026.
 
-Tiene una ventana, con un modo básico para las imposiciones habituales y un modo avanzado con todas las órdenes, y una línea de órdenes con las mismas órdenes, en inglés o en español. py-imposition es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.
+Tiene una ventana, con un modo básico para las imposiciones habituales y un modo avanzado con todas las órdenes, y una línea de comandos con las mismas órdenes, en inglés o en español. py-imposition es software libre, bajo la Licencia Pública General de GNU, versión 3 o posterior.
 
 Los requisitos quedaron claros desde el principio. Lo primero era no estropear el documento: las páginas tenían que llegar al pliego tal como son, con su texto vectorial, sus fuentes y sus imágenes, sin rasterizarlas ni reescribirlas, y el original no debía cambiar nunca. Lo segundo, que cada herramienta fuera una orden que lee un PDF y escribe otro, de modo que las órdenes pudieran encadenarse, guardarse como secuencias y repetirse sobre otros documentos.
 
-Además, el programa tenía que servirle a cualquiera: a quien solo quiere un folleto, con un formulario sencillo como el de cualquier diálogo de imposición; a quien necesita todas las herramientas, con vistas previas y sin tener que aprender la línea de órdenes; y a quien quiere automatizar, con la línea de órdenes, las secuencias y las carpetas vigiladas. Debía instalarse fácilmente en Linux, recordar sus ajustes de una sesión a otra y estar en inglés y en español.
+Además, el programa tenía que servirle a cualquiera: a quien solo quiere un folleto, con un formulario sencillo como el de cualquier diálogo de imposición; a quien necesita todas las herramientas, con vistas previas y sin tener que aprender la línea de comandos; y a quien quiere automatizar, con la línea de comandos, las secuencias y las carpetas vigiladas. Debía instalarse fácilmente en Linux, recordar sus ajustes de una sesión a otra y estar en inglés y en español.
 
 ## Diseño
 
@@ -16,7 +16,7 @@ El programa está dividido en módulos pequeños, cada uno con un solo trabajo. 
 
 Las órdenes están agrupadas por tarea. `impose.py` coloca páginas en pliegos (folleto, n-up, paso y repetición, unir dos páginas) y `manual.py` lo hace según un archivo de disposición; `simple.py` tiene `impose`, todas las imposiciones habituales en una sola orden. `shuffle.py` reordena las páginas según reglas; `pagetools.py` recorta, desplaza, gira, cambia de tamaño, duplica, elimina, mueve y divide en mosaico; `bleed.py`, `insert.py` y `split.py` definen sangrados, insertan páginas y dividen el documento en partes. `stamp.py` pega texto, números, otras páginas y cinta de enmascarar, y los despega; `datamerge.py` combina datos variables; `info.py` informa sobre una imposición, y `sequence.py` ejecuta secuencias, repite la historia de un documento y vigila carpetas.
 
-Todas las órdenes comparten una estructura (`common.py`): un decorador registra cada orden con sus opciones, y a partir de esas definiciones se construyen tanto la línea de órdenes (`runner.py`) como la ventana. La ventana está en `gui/`: `window.py` (la ventana principal, sus menús, el panel Secuencia y la ejecución de procesos), `basic.py` (el modo básico y sus perfiles), `forms.py` (los formularios de opciones, generados a partir de la línea de órdenes) y `preview.py` (el visor de PDF).
+Todas las órdenes comparten una estructura (`common.py`): un decorador registra cada orden con sus opciones, y a partir de esas definiciones se construyen tanto la línea de comandos (`runner.py`) como la ventana. La ventana está en `gui/`: `window.py` (la ventana principal, sus menús, el panel Secuencia y la ejecución de procesos), `basic.py` (el modo básico y sus perfiles), `forms.py` (los formularios de opciones, generados a partir de la línea de comandos) y `preview.py` (el visor de PDF).
 
 De los idiomas se ocupa `interface.py`, con `tr()`, que traduce cada texto del programa a partir de `locale/es.xml`. `config.py` lee y escribe el archivo de configuración, `config.toml` (el idioma de la interfaz y si la ventana muestra el documento original), e `install.py` añade la entrada del menú de aplicaciones en Linux, Windows y macOS.
 
@@ -28,13 +28,13 @@ Está escrito en Python 3.14 o superior, con dos bibliotecas: pikepdf (basada en
 
 Ninguna página se rasteriza ni se reescribe. Cada página de origen se convierte en un Form XObject, un trozo independiente de contenido PDF, que el pliego dibuja con una matriz que la mueve, la escala y la gira, dentro de un rectángulo de recorte. Así las páginas conservan su texto, sus fuentes y sus imágenes, y una página colocada muchas veces se guarda una sola vez. Lo que se alinea en el pliego es la caja de recorte, y el sangrado se ve más allá, sin invadir la página vecina. Las marcas de corte se omiten donde caerían sobre una página.
 
-El orden de las páginas de los folletos y de `shuffle` se escribe como reglas, por ejemplo `8 1 5* 4* 2 7 3* 6*` (con `*` para una página cabeza abajo), que se repiten a lo largo del documento. Lo que el programa pega en una página queda etiquetado como contenido marcado, de modo que `peel` puede despegarlo después. Cada orden escribe su línea de órdenes en la información del documento PDF: `replay` la lee y hace lo mismo con otro documento, y `run` ejecuta una secuencia guardada.
+El orden de las páginas de los folletos y de `shuffle` se escribe como reglas, por ejemplo `8 1 5* 4* 2 7 3* 6*` (con `*` para una página cabeza abajo), que se repiten a lo largo del documento. Lo que el programa pega en una página queda etiquetado como contenido marcado, de modo que `peel` puede despegarlo después. Cada orden escribe su línea de comandos en la información del documento PDF: `replay` la lee y hace lo mismo con otro documento, y `run` ejecuta una secuencia guardada.
 
 ### La ventana
 
-Los formularios se generan a partir de las mismas definiciones de `argparse` que la línea de órdenes: cada opción tiene su campo, con el mismo nombre, el mismo valor por defecto y la misma ayuda, y una opción nueva aparece sola en la ventana. La ventana no impone nada por sí misma. Ejecuta la línea de órdenes en un proceso aparte (QProcess), así que nunca se congela y un trabajo largo se puede detener. *Aplicar* convierte el resultado en el documento actual, para encadenar órdenes, y el panel Secuencia reúne los pasos y los ejecuta sobre un lote de archivos.
+Los formularios se generan a partir de las mismas definiciones de `argparse` que la línea de comandos: cada opción tiene su campo, con el mismo nombre, el mismo valor por defecto y la misma ayuda, y una opción nueva aparece sola en la ventana. La ventana no impone nada por sí misma. Ejecuta la línea de comandos en un proceso aparte (QProcess), así que nunca se congela y un trabajo largo se puede detener. *Aplicar* convierte el resultado en el documento actual, para encadenar órdenes, y el panel Secuencia reúne los pasos y los ejecuta sobre un lote de archivos.
 
-El modo básico es un único formulario, con perfiles con nombre, que ejecuta la orden `impose` y muestra su línea de órdenes.
+El modo básico es un único formulario, con perfiles con nombre, que ejecuta la orden `impose` y muestra su línea de comandos.
 
 ### Llenar el pliego
 

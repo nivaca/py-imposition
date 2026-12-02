@@ -113,7 +113,7 @@ también en el proyecto de Copr nivaca/py-imposition.
   página que se estaba viendo.
 - **Salida en PDF/A (1b, 2b, 3b) y PDF/X-4** mediante py-pdfconform:
   File > Save as en la ventana (*Archivo ▸ Guardar como*), `--conform` en
-  la línea de órdenes, y Settings > py-pdfconform… para indicar dónde está
+  la línea de comandos, y Settings > py-pdfconform… para indicar dónde está
   (se guarda como `pdfconform` en `config.toml`).
 - Se corrigió un fallo al salir de Python en las pruebas (el panel de
   vista previa se eliminaba con Qt todavía en marcha).
@@ -133,7 +133,7 @@ también en el proyecto de Copr nivaca/py-imposition.
 
 - El modo básico pone en gris el medianil horizontal cuando hay una sola
   fila de páginas (un folleto de 2) y el vertical cuando hay una sola
-  columna, y los deja fuera de la línea de órdenes.
+  columna, y los deja fuera de la línea de comandos.
 - `impose` avisa cuando `--gutter-v` o `--gutter-h` no pueden aplicarse.
 - `tools/icons.py` busca Inkscape primero como `$INKSCAPE` o
   `~/AppImages/inkscape.appimage`, luego en el PATH y luego como Flatpak.
@@ -162,7 +162,7 @@ también en el proyecto de Copr nivaca/py-imposition.
   muestra un asterisco, y al cerrar, abrir otro documento o volver al
   original se pregunta antes si se desea guardar.
 - Los títulos y mensajes de los diálogos de guardado están traducidos.
-- Los README presentan juntas la ventana y la línea de órdenes;
+- Los README presentan juntas la ventana y la línea de comandos;
   `docs/DESCRIPTION.md` y `docs/DESCRIPCIÓN_es.md` cuentan cómo se hizo
   el programa.
 
@@ -170,7 +170,7 @@ también en el proyecto de Copr nivaca/py-imposition.
 
 - `impose`: la encuadernación encolada pliega cuadernillos de cuatro
   pliegos, salvo que `--sheets-per-fold` diga otra cosa, en la línea de
-  órdenes y en el modo básico.
+  comandos y en el modo básico.
 - `--page-trim` (y `-top`, `-bottom`, `-left`, `-right`) corta los bordes
   blancos de cada página antes de colocarla; `--enlarge` permite que la
   escala automática también amplíe las páginas hasta llenar sus celdas.
@@ -228,14 +228,14 @@ también en el proyecto de Copr nivaca/py-imposition.
   terminada con una carpeta personal vacía.
 - Los campos vacíos de la ventana muestran un ejemplo de lo que admiten
   ("e.g. 5mm or 1.5cm") en lugar del metavar de la opción.
-- La línea de órdenes que hay encima de las opciones usa el color de
+- La línea de comandos que hay encima de las opciones usa el color de
   texto del tema, así que se lee bien en los temas oscuros.
 
 ## 0.4 — 2026-11-11
 
 ### Nuevo
 
-- **La interfaz en español**, en la línea de órdenes y en la ventana
+- **La interfaz en español**, en la línea de comandos y en la ventana
   (`src/py_imposition/locale/es.xml`). `py-imposition interface es|en`
   guarda la elección en `config.toml`, `--interface CODE` la cambia para
   una ejecución, y la ventana tiene Settings > Language of the interface
@@ -268,7 +268,7 @@ también en el proyecto de Copr nivaca/py-imposition.
 
 - **Una interfaz gráfica**, `py-imposition-gui`, con el extra opcional
   `gui` (PySide6): todas las órdenes, con formularios de opciones hechos a
-  partir del analizador de la línea de órdenes; vistas previas del
+  partir del analizador de la línea de comandos; vistas previas del
   documento y del resultado; Apply/Undo para encadenar órdenes; un panel
   de secuencia; información de la imposición, ejecuciones por lotes y
   carpetas vigiladas. Las órdenes se ejecutan en un proceso en segundo
@@ -277,7 +277,7 @@ también en el proyecto de Copr nivaca/py-imposition.
 
 ## 0.1 — 2026-11-11
 
-- Primera versión: un programa de línea de órdenes que impone páginas de
+- Primera versión: un programa de línea de comandos que impone páginas de
   PDF para imprimir. Empezó como un generador de folletos de 2
   (encuadernación encolada o grapado a caballete) y creció hasta ser un
   conjunto de subórdenes: folletos, n-up, paso y repetición, unión e

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Toma las capturas del README: la ventana con varias órdenes, y la línea
-de órdenes.
+de comandos.
 
     uv run python tools/screenshots.py [-o FOLDER] [--only booklet,nup,...]
                                        [--langs en,es] [--scale 2] [--dark]
@@ -17,7 +17,7 @@ pantallas de alta resolución).
   configuración en una carpeta temporal, así que no se tocan los ajustes del usuario,
   sus opciones recientes ni su secuencia. El documento de ejemplo, el mismo en todas
   las capturas, es docs/example/numbers-100.pdf (100 páginas, cada una con su número).
-* La línea de órdenes es una sesión real: las órdenes se corren de verdad y su salida
+* La línea de comandos es una sesión real: las órdenes se corren de verdad y su salida
   se dibuja como en una terminal (los colores Breeze de Konsole, una fuente
   monoespaciada), también con Qt.
 

@@ -2,11 +2,12 @@
 
 All notable changes to py-imposition. The releases, with the wheel, the
 source package, the AppImage and the RPM, are on
-[Codeberg](https://codeberg.org/nivaca/py-imposition/releases) and
 [GitHub](https://github.com/nivaca/py-imposition/releases); the RPM is also
 in the Copr project nivaca/py-imposition.
 
 ## 0.10.6 — 2026-12-01
+- Releases are published on GitHub only; the Codeberg repository is no
+  longer kept up to date.
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the
   project leader), the languages, the copyright, the repository on GitHub,

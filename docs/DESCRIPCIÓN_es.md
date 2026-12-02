@@ -48,7 +48,7 @@ El resultado puede guardarse como PDF/A o como PDF/X-4 (`--conform`). No lo conv
 
 La AppImage lleva su propio Python, Qt y bibliotecas, y funciona en casi cualquier Linux. Desde la 0.4.1 sus paquetes se instalan aislados (la primera encontraba pikepdf entre los paquetes de Python del usuario, y solo funcionaba en el equipo donde se hizo); antes de publicarla se comprueba que cada módulo se importe desde dentro y se arranca una vez con una carpeta personal vacía. Para Fedora hay un RPM, hecho con los paquetes de Fedora, que corre las pruebas al construirse; va firmado con la clave del autor, y Copr lo publica para cada versión de Fedora.
 
-El código está en un repositorio git publicado en GitHub (https://github.com/nivaca/py-imposition) y en Codeberg (https://codeberg.org/nivaca/py-imposition). Cada versión se publica con `tools/release.py`, que corre las pruebas, hace todos los paquetes, etiqueta la versión, la sube a las dos forjas y envía el RPM a Copr.
+El código está en un repositorio git publicado en GitHub (https://github.com/nivaca/py-imposition). Cada versión se publica con `tools/release.py`, que corre las pruebas, hace todos los paquetes, etiqueta la versión, la sube a GitHub y envía el RPM a Copr.
 
 ## Validación
 
@@ -64,7 +64,7 @@ Al ser Python y Qt, debería funcionar también en Windows y macOS desde el cód
 
 ## Ambiente
 
-Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15 y uv, y con git, con repositorios en GitHub y Codeberg. Los iconos se dibujan con Inkscape, los paquetes de Fedora se construyen en Copr y las pruebas corren también en GitHub Actions. Cada versión se firma con la clave del autor: el RPM, cada archivo publicado (con su firma `.asc`), las sumas `SHA256SUMS` y la etiqueta; antes de publicar, `tools/release.py` comprueba cada firma con la clave pública que va con la versión.
+Fue desarrollado en Fedora Linux 45 con KDE Plasma, con Python 3.15 y uv, y con git, con el repositorio en GitHub. Los iconos se dibujan con Inkscape, los paquetes de Fedora se construyen en Copr y las pruebas corren también en GitHub Actions. Cada versión se firma con la clave del autor: el RPM, cada archivo publicado (con su firma `.asc`), las sumas `SHA256SUMS` y la etiqueta; antes de publicar, `tools/release.py` comprueba cada firma con la clave pública que va con la versión.
 
 Para usarlo basta descargar la AppImage de las versiones publicadas y ejecutarla, o instalar el paquete de Fedora (`sudo dnf copr enable nivaca/py-imposition` y `sudo dnf install py-imposition`), que añade la entrada del menú. Desde el código fuente, `uv sync --extra gui` lo prepara y `py-imposition-install` añade el acceso al menú de aplicaciones, con su icono. Los ajustes quedan en la carpeta de configuración del usuario (`~/.config/py-imposition/` en Linux).
 

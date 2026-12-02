@@ -123,7 +123,7 @@ with `git tag -v vVERSION`.
 You need Python 3.14+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/nivaca/py-imposition.git    # or https://codeberg.org/nivaca/py-imposition.git
+git clone https://github.com/nivaca/py-imposition.git
 cd py-imposition
 uv sync
 uv tool install .        # optional: makes `py-imposition` available everywhere
@@ -884,8 +884,8 @@ uv run python tools/icons.py [--dry-run]
 
 ### Releasing
 
-Every release is made with `tools/release.py`, which publishes it on GitHub,
-Codeberg and Copr (`--no-rpm` leaves the RPM and Copr out):
+Every release is made with `tools/release.py`, which publishes it on GitHub
+and Copr (`--no-rpm` leaves the RPM and Copr out):
 
 ```bash
 # 1. bump the version in pyproject.toml, src/py_imposition/__init__.py and the spec:
@@ -904,8 +904,8 @@ It shows its plan and asks before running it:
    and checks each signature with only the public key that is published
    (`tools/sign_release.py`);
 4. it tags the version, a signed tag, checks it (`git tag -v`), and pushes
-   `main` and the tag to both forges;
-5. it makes the GitHub and Codeberg releases with all the files (the wheel,
+   `main` and the tag to GitHub;
+5. it makes the GitHub release with all the files (the wheel,
    the source package, the ZIP of the source, the AppImage, the RPM, their signatures,
    `SHA256SUMS` and the public key);
 6. it sends the signed source RPM to Copr, which builds it for each Fedora;

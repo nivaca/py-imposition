@@ -2,11 +2,12 @@
 
 Los cambios notables de py-imposition. Las versiones publicadas, con el
 paquete wheel, el paquete fuente, la AppImage y el RPM, están en
-[Codeberg](https://codeberg.org/nivaca/py-imposition/releases) y
 [GitHub](https://github.com/nivaca/py-imposition/releases); el RPM está
 también en el proyecto de Copr nivaca/py-imposition.
 
 ## 0.10.6 — 2026-12-01
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
+  no se mantiene al día.
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
   director del proyecto), los idiomas, el copyright, el repositorio en

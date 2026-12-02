@@ -6,8 +6,7 @@ source package, the AppImage and the RPM, are on
 [GitHub](https://github.com/nivaca/py-imposition/releases); the RPM is also
 in the Copr project nivaca/py-imposition.
 
-## Unreleased
-
+## 0.10.6 — 2026-12-01
 - `tools/zenodo.py`: the description of the deposit is now the whole
   README of the tag, in HTML. The draft also gets the contributor (the
   project leader), the languages, the copyright, the repository on GitHub,
@@ -46,6 +45,8 @@ in the Copr project nivaca/py-imposition.
   deletes both folders at the end. `tools/bundle-appimage.py` writes to
   `build/release/` by default; `packaging/build-rpm.sh` leaves a copy of the
   RPM in `dist/`.
+- Spanish: «línea de comandos», not «línea de órdenes», for the command
+  line, in the interface and the documentation.
 
 ## 0.10.5 — 2026-11-22
 

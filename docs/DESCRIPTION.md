@@ -12,7 +12,7 @@ variable data, and runs sequences of commands and hot folders.
 Nicolas Vaughan made it in 2026.  It has a window, with a basic mode for
 the usual impositions and an advanced mode with every command, and a
 command line with the same commands, in English or in Spanish.  Here I
-explain how it was made, in ten stages.
+explain how it was made, in eleven stages.
 
 py-imposition is free software, under the GNU General Public License,
 version 3 or later.  It is written in Python and stands on two libraries:
@@ -244,6 +244,15 @@ files.  A file changed after signing, or a published key that is not the
 one that signed, stops the release.  The tests sign with a key made for
 them, in a folder of their own, never with mine.  The same was done, at
 the same time, in py-foliation and py-pdftools.
+
+11. «Línea de comandos»
+-----------------------
+
+In Spanish, the command line is now «línea de comandos» everywhere, in the
+interface and in the documentation, never «línea de órdenes». The release
+script, at the same time, began sending the source RPM to Copr first, and
+waiting for its builds, which run the tests again on each Fedora: the tag
+and the releases on GitHub and then Codeberg come only once they pass.
 
 Testing
 -------

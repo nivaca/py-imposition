@@ -1,4 +1,4 @@
-# py-imposition 0.10.5: descripción
+# py-imposition 0.10.6: descripción
 
 ## Análisis
 

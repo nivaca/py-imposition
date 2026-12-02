@@ -6,8 +6,7 @@ paquete wheel, el paquete fuente, la AppImage y el RPM, están en
 [GitHub](https://github.com/nivaca/py-imposition/releases); el RPM está
 también en el proyecto de Copr nivaca/py-imposition.
 
-## Sin publicar
-
+## 0.10.6 — 2026-12-01
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
   de la etiqueta, en HTML. El borrador recibe además el colaborador (el
   director del proyecto), los idiomas, el copyright, el repositorio en
@@ -47,6 +46,8 @@ también en el proyecto de Copr nivaca/py-imposition.
   carpetas. `tools/bundle-appimage.py` escribe por omisión en
   `build/release/`; `packaging/build-rpm.sh` deja en `dist/` una copia del
   RPM.
+- En español, «línea de comandos» en lugar de «línea de órdenes», en la
+  interfaz y en la documentación.
 
 ## 0.10.5 — 2026-11-22
 

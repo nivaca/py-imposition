@@ -6,6 +6,7 @@ source package, the AppImage and the RPM, are on
 in the Copr project nivaca/py-imposition.
 
 ## 0.10.6 — 2026-12-01
+
 - Releases are published on GitHub only; the Codeberg repository is no
   longer kept up to date.
 - `tools/zenodo.py`: the description of the deposit is now the whole

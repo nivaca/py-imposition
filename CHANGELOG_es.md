@@ -6,6 +6,7 @@ paquete wheel, el paquete fuente, la AppImage y el RPM, están en
 también en el proyecto de Copr nivaca/py-imposition.
 
 ## 0.10.6 — 2026-12-01
+
 - Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
   no se mantiene al día.
 - `tools/zenodo.py`: la descripción del depósito es ahora el README entero
